@@ -1,0 +1,21 @@
+{
+  "name": "se347-slide",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "slidev build",
+    "dev": "slidev --open",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@slidev/cli": "53.1.0",
+    "slidev-theme-academic": "3.0.1",
+    "vue": "3.5.33"
+  },
+  "devDependencies": {
+    "prettier-plugin-slidev": "1.0.5",
+    "prettier": "3.8.3",
+    "playwright-chromium": "1.65.1"
+  },
+  "packageManager": "pnpm@12.31.0"
+}
