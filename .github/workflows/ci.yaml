@@ -63,6 +63,7 @@ jobs:
           path: dist/${{ env.PDF_FILENAME }}
           name: pdf
           if-no-files-found: error
+          archive: false
 
   deploy:
     environment:
