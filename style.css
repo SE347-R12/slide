@@ -1,0 +1,41 @@
+:root {
+  --slidev-code-font-size: 14px;
+  --slidev-code-line-height: 21px;
+}
+
+.slidev-layout {
+  font-size: 18px;
+}
+
+.slidev-layout:not(.cover) h1,
+.slidev-layout h2 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.slidev-layout h3 {
+  font-size: 1.25rem;
+}
+
+.slidev-layout.topic-opening {
+  text-align: center;
+}
+
+.slidev-layout .topic-number {
+  color: #5d8392;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.slidev-layout.two-cols-header {
+  column-gap: 1rem;
+}
+
+.deck-diagram {
+  display: block;
+  width: min(100%, 800px);
+  max-height: 380px;
+  margin: 1rem auto;
+  object-fit: contain;
+}

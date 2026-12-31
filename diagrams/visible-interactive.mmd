@@ -1,0 +1,14 @@
+flowchart TB
+  subgraph CSR["Client-rendered example"]
+    direction LR
+    request["Document shell"] --> script["Run page JavaScript"]
+    script --> visible["Description visible"] --> ready["Selector responds"]
+  end
+  subgraph HTML["HTML-first example"]
+    direction LR
+    document["Document HTML"] --> early["Description visible"]
+    early -->|"Hydrate selector"| interactive["Selector responds"]
+  end
+  CSR ~~~ HTML
+  classDef milestone fill:#e5edf0,stroke:#5d8392
+  class visible,ready,early,interactive milestone

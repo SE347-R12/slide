@@ -1,0 +1,5 @@
+flowchart LR
+  page["Cached HTML + fallback"] --> request["Request availability"]
+  request --> fragment["Replace fallback with fresh HTML"]
+  classDef fresh fill:#e5edf0,stroke:#5d8392,stroke-width:2px
+  class fragment fresh

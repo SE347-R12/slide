@@ -1,0 +1,67 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  "description": "Share of measured mobile origins passing all three Core Web Vitals. Source: PageSpeed Matters, 2026-07-15.",
+  "width": 720,
+  "height": 285,
+  "data": {
+    "values": [
+      {"framework": "Astro", "origins": 35500, "share": 48.0},
+      {"framework": "Next.js", "origins": 353426, "share": 29.3},
+      {"framework": "Nuxt", "origins": 102364, "share": 24.9}
+    ]
+  },
+  "transform": [
+    {"calculate": "datum.framework + '|' + format(datum.origins, ',') + ' origins'", "as": "label"},
+    {"calculate": "format(datum.share, '.1f') + '%'", "as": "percent"}
+  ],
+  "encoding": {
+    "x": {
+      "field": "label",
+      "type": "nominal",
+      "sort": null,
+      "axis": {
+        "title": null,
+        "labelExpr": "split(datum.label, '|')",
+        "labelAngle": 0,
+        "labelFontSize": 17,
+        "labelLimit": 260,
+        "labelPadding": 12,
+        "ticks": false
+      }
+    },
+    "y": {
+      "field": "share",
+      "type": "quantitative",
+      "scale": {"domain": [0, 55]},
+      "axis": {
+        "title": null,
+        "values": [0, 10, 20, 30, 40, 50],
+        "labelExpr": "datum.value + '%'",
+        "labelFontSize": 14,
+        "gridColor": "#e5e5e5",
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {"type": "bar", "size": 104, "cornerRadiusTopLeft": 3, "cornerRadiusTopRight": 3},
+      "encoding": {
+        "color": {
+          "condition": {"test": "datum.framework === 'Astro'", "value": "#5d8392"},
+          "value": "#a3a3a3"
+        }
+      }
+    },
+    {
+      "mark": {"type": "text", "dy": -15, "fontSize": 20, "fontWeight": "bold", "color": "#171717"},
+      "encoding": {"text": {"field": "percent", "type": "nominal"}}
+    }
+  ],
+  "config": {
+    "background": null,
+    "font": "system-ui, sans-serif",
+    "view": {"stroke": null}
+  }
+}

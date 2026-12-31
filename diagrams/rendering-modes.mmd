@@ -1,0 +1,12 @@
+flowchart TB
+  subgraph SSG["Prerender · default"]
+    direction LR
+    build["Run template at build"] --> file["Save HTML"] --> static["Serve file"]
+  end
+  subgraph SSR["On demand"]
+    direction LR
+    request["Receive request"] --> render["Run template now"] --> response["Send HTML"]
+  end
+  SSG ~~~ SSR
+  classDef renderStep fill:#e5edf0,stroke:#5d8392,stroke-width:2px
+  class build,render renderStep

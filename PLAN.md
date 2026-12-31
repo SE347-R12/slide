@@ -8,50 +8,54 @@
 
 ## How to use this plan
 
-- **Show** is the slide content. **Say** is the spoken outline, including pauses and questions. **Footer** gives the short source labels to link on that slide. Move the spoken material into the final Markdown comment on each Slidev page, one paragraph per thought.
-- Keep the existing academic theme and 16:9 canvas. Use `two-cols-header` for source beside rendered output, and `Footnotes` for citations. Reveal one comparison at a time. The tables below supply data and speaking cues; draw the charts later.
-- Introduce each concept using a familiar website or a diagram. Use the four **AstraPress examples** as short code reveals. Highlight the relevant attribute instead of reading the whole snippet. Introduce the newspaper and open the site at 15:00.
-- Code samples come from [AstraPress at `8cc20c3`][project]. Its [handbook][handbook] informs the demo and backup answers. **Proposal** marks a possible extension.
+- **Show** is the slide content. **Say** is the spoken outline, including pauses and questions. **Footer** gives the short source labels to link on that slide. Keep clocks here and put the speaking cues in untimed Markdown lists in the final comment on each Slidev page.
+- Keep the academic theme and 16:9 canvas. Use `two-cols-header` for source beside rendered output and `Footnotes` for citations. The deck advances manually with no click reveals.
+- Introduce each concept using a familiar website or a diagram. Use the four **AstraPress examples** as short code excerpts. Point to the relevant attribute instead of reading the whole snippet. Introduce the newspaper and open the site at 15:00.
+- Code samples include [AstraPress at `8cc20c3`][project] and an example adapted from the [Astro sharing-state recipe][sharing]. The [AstraPress handbook][handbook] informs the demo and backup answers. **Proposal** marks a possible extension.
 
-## Four presenters and Slidev files
+## Four presenters and the Q&A appendix
 
 Each member takes one turn, in order. Use one Markdown file per member under `pages/`, with the shared theme and `src:` imports in `slides.md`.
 
 | Presenter | Clock | Budget | Owns | Slidev file |
 |---|---|---:|---|---|
-| Member 1 | 00:00–05:05 | 5:05 | Slides 1–5: Why Astro, HTML and hydration, the island idea, `.astro` anatomy, build vs. request | `pages/01-astro-fundamentals.md` |
-| Member 2 | 05:05–09:40 | 4:35 | Slides 6–9: Client triggers, server islands, content collections, and how files become URLs | `pages/02-islands-content-routing.md` |
-| Member 3 | 09:40–15:00 | 5:20 | Slides 10–13: Endpoints and deployment, integrations and tooling, performance evidence, and when to choose Astro; includes the existing 45-second audience and handoff buffer | `pages/03-deployment-tooling-comparison.md` |
+| Member 1 | 00:00–05:05 | 5:05 | Why Astro, HTML and hydration, islands, `.astro` anatomy, build vs. request | `pages/01-astro-fundamentals.md` |
+| Member 2 | 05:05–09:40 | 4:35 | Client triggers, shared state, server islands, content collections and routes | `pages/02-islands-content-routing.md` |
+| Member 3 | 09:40–15:00 | 5:20 | Endpoints, auth and env validation, ecosystem galleries, tooling, performance evidence and framework choice; includes a 45-second audience and handoff buffer | `pages/03-deployment-tooling-comparison.md` |
 | Member 4 | 15:00–20:00 | 5:00 | AstraPress demo and closing question; drives the browser throughout | `pages/04-astrapress-demo.md` |
+| — | After the talk | — | Q&A, comparison evidence and AstraPress defense questions | `pages/05-qa-and-backup.md` |
 
 Use one sentence at each handoff, within the current speaker’s time. Member 1 introduces the island idea; Member 2 starts with the concrete directives. Member 3 closes the theory with the framework choice; Member 4 shows the consequences in AstraPress. The demo has one optional guest line if there is time.
 
 ## 15-minute running order
 
-| # | Clock | Time | Question to answer | Evidence on screen |
+The numbers below are rehearsal cues, not slide numbers. Several cues span multiple slides.
+
+| Cue | Clock | Time | Question to answer | Evidence on screen |
 |---|---|---:|---|---|
 | 1 | 00:00–00:45 | 0:45 | What is Astro? | A document, a shop, an editor |
 | 2 | 00:45–01:40 | 0:55 | Why does browser JavaScript matter? | Visible versus interactive timeline |
 | 3 | 01:40–02:45 | 1:05 | What is islands architecture? | One page, two interactive regions |
 | 4 | 02:45–04:10 | 1:25 | How do you read a `.astro` component? | File anatomy and template directives |
 | 5 | 04:10–05:05 | 0:55 | When does Astro produce HTML? | Build time versus request time |
-| 6 | 05:05–06:30 | 1:25 | When should an island become interactive? | Five `client:*` triggers and props sizes |
+| 6a | 05:05–06:00 | 0:55 | When should an island become interactive? | Five `client:*` triggers and props sizes |
+| 6b | 06:00–06:30 | 0:30 | How do independent islands share state? | Svelte writes to a Nano Store; React subscribes |
 | 7 | 06:30–07:35 | 1:05 | What is a server island? | Cached page, fallback, fresh fragment |
 | 8 | 07:35–08:40 | 1:05 | How does Astro manage content? | Loaders, schemas and typed entries |
-| 9 | 08:40–09:40 | 1:00 | How does a page get a URL? | File routes, params and props |
-| 10 | 09:40–10:45 | 1:05 | Can Astro run a backend? | Endpoints, adapters and hosting |
-| 11 | 10:45–11:35 | 0:50 | What comes with Astro? | Built-ins, integrations and developer tools |
-| 12 | 11:35–12:50 | 1:15 | What do the performance numbers measure? | Mobile field data |
+| 9 | 08:40–09:40 | 1:00 | How does a page get a URL? | File routes, `getStaticPaths()` and `paginate()` |
+| 10 | 09:40–11:10 | 1:30 | Can Astro run a backend? | Endpoints, middleware, auth, `astro:env` |
+| 11 | 11:10–12:00 | 0:50 | What comes with Astro? | Skim the six ecosystem galleries; mention the CLI check |
+| 12 | 12:00–12:50 | 0:50 | What can we infer from the numbers? | Mobile field data, then GitHub stars |
 | 13 | 12:50–14:15 | 1:25 | When should you choose Astro? | Astro versus Next.js, three project briefs |
 | — | 14:15–15:00 | 0:45 | Audience responses and handoff | Finish the vote and switch tabs |
 
-**Rehearsal target:** Finish the prepared material, including code reveals, in **14:15**. Check the clock after islands (07:35) and tooling (11:35). Reserve 45 seconds across the talk for audience responses and switching to the demo. If running late, trim the tooling overview and take one vote on slide 13.
+**Rehearsal target:** Finish the prepared material in **14:15**. Check the clock after server islands (07:35) and tooling (12:00). The galleries are a visual index for the PDF; point out only a few entries aloud. Reserve 45 seconds across the talk for audience responses and switching to the demo. If running late, skip the gallery walkthrough and take one vote.
 
 ## Speaker plan
 
 ### 1 · What is Astro? — 00:00–00:45
 
-**Show:** “Astro — a web framework for content-driven websites.” Place a documentation page, a product detail page and a collaborative editor on a spectrum from reading to continuous interaction.
+**Show:** “Astro — a web framework for content-driven websites.” Place a documentation page, a product detail page and a Google Docs–style shared document editor on a spectrum from reading to continuous interaction.
 
 **Say:** Astro builds websites from content and reusable components. It generates HTML ahead of time by default. You can add browser behavior where people need it and run server code for fresh data.
 
@@ -71,7 +75,7 @@ HTML can display both the description and the selector early. Connecting the sel
 
 ### 3 · Islands architecture — 01:40–02:45
 
-**Show:** A wireframe with ten regions. Shade only the size selector and cart drawer. Leave headings, description, images, links and other static regions unshaded. Label the two shaded areas “client islands.”
+**Show:** Redraw the [Astro page schematic](https://docs.astro.build/en/concepts/islands/#island-components). The header and image carousel are interactive; the sidebar, main content, and footer are static.
 
 **Say:** Jason Miller described islands architecture in 2020. Each interactive region can start independently while the surrounding document stays HTML. By default, Astro can render a React, Vue or Svelte component to HTML without sending its runtime. A client directive tells Astro to load the code for interaction.
 
@@ -81,7 +85,7 @@ Each island owns its own subtree. React context in one island cannot reach anoth
 
 ### 4 · Anatomy of a `.astro` component — 02:45–04:10
 
-**Show:** Highlight four regions of a component. Ask which can access `localStorage`. Then replace the file view with the two template lines below.
+**Show:** Point out four regions of a component. Ask which can access `localStorage`. Advance to the template directives slide for two examples.
 
 | Region | Responsibility |
 |---|---|
@@ -105,7 +109,7 @@ A directive is an instruction to Astro written like an attribute. `class:list` b
 
 ### 5 · When does Astro produce HTML? — 04:10–05:05
 
-**Show:** Two paths from the same template to the browser. Mark the moment the template runs on each path.
+**Show:** Two paths from the same template to the browser. Mark the moment the template runs on each path, then show the on-demand page exporting `prerender = false`.
 
 | Rendering mode | When HTML is generated | Example | Trade-off |
 |---|---|---|---|
@@ -120,9 +124,9 @@ With an adapter, a route can opt into on-demand rendering using `export const pr
 
 **Footer:** [On-demand rendering][ondemand] · [pinned renderer source][renderer].
 
-### 6 · Five built-in `client:*` directives — 05:05–06:30
+### 6a · Five built-in `client:*` directives — 05:05–06:00
 
-**Show:** Start with a framework component without a directive: HTML, no hydration. Spend 35 seconds on the triggers, 15 on the runtime, then 35 on the two examples. Replace the trigger table with the comparison.
+**Show:** Start with a framework component without a directive: HTML, no hydration. Advance from the triggers to two AstraPress examples and point out the props sizes.
 
 | Built-in | First HTML for the component? | Trigger and decision |
 |---|---|---|
@@ -134,7 +138,7 @@ With an adapter, a route can opt into on-demand rendering using `export const pr
 
 **Say:** Astro has **five built-in client directives**. Integrations can register custom ones. The browser waits for the trigger, loads the framework and component, decodes props and attaches behavior. `only` mounts from scratch.
 
-**AstraPress example 2:** Reveal the props column last. Each page has one framework island. Which sends more data up front?
+**AstraPress example 2:** Each page has one framework island. Which sends more data up front?
 
 | Component and directive (excerpt) | Data passed | Decoded props bytes |
 |---|---|---:|
@@ -145,9 +149,17 @@ With an adapter, a route can opt into on-demand rendering using `export const pr
 
 **Footer:** [Client directives][directives] · [idle fallback source][idle-runtime] · [island runtime][island-runtime] · [React][news-page] / [Svelte][article] · [local build, 2026-12-31](#a-what-the-local-build-actually-contains).
 
+### 6b · Sharing state between islands — 06:00–06:30
+
+**Show:** A Nano Stores atom for the cart. The Svelte button opens the cart with `.set(true)`, and the React component subscribes with `useStore()`. Both islands are hydrated on one page.
+
+**Say:** Framework context stays inside its own root. A shared browser module gives separate islands the same store without coupling their framework trees. This atom is in memory, so it does not persist through a reload.
+
+**Footer:** [Astro’s sharing-state recipe][sharing].
+
 ### 7 · Server islands: one fresh fragment — 06:30–07:35
 
-**Show:** Return to the product page. Its description rarely changes, but availability depends on the visitor’s location. Reveal three frames: cached HTML with a fallback, a request for availability, then the replacement HTML.
+**Show:** Return to the product page. Its description rarely changes, but availability depends on the visitor’s location. Trace cached HTML with a fallback, a request for availability, then the replacement HTML.
 
 **Say:** What if only one region needs fresh data? With `server:defer`, Astro sends the shared page immediately. A browser script requests the deferred component. The server renders the fragment with fresh data and returns HTML.
 
@@ -184,7 +196,7 @@ const articles = defineCollection({
 
 ### 9 · File-based routing: which URLs exist? — 08:40–09:40
 
-**Show:** Reveal the URL column after the audience predicts it. These paths follow the same conventions used in the demo repository.
+**Show:** Match files to URL patterns, show a complete `getStaticPaths()` example, then show how AstraPress uses `paginate()` on the category route.
 
 | File under `src/pages/` | URL pattern | Concept |
 |---|---|---|
@@ -200,19 +212,19 @@ One template can generate 100 pages from 100 entries. On demand, the server can 
 
 **Footer:** [Routing and rest parameters][routing] · [i18n routing](https://docs.astro.build/en/guides/internationalization/) · [TypeScript][typescript].
 
-### 10 · Can Astro run a backend? — 09:40–10:45
+### 10 · Can Astro run a backend? — 09:40–11:10
 
-**Show:** Two requests: `GET /rss.xml` returns a prebuilt file; `GET /api/search?q=astro` could run a search at request time. Put the first on a static host and the second behind a request handler.
+**Show:** A prebuilt `GET /rss.xml` versus an authenticated `GET /api/me`; then show the environment schema and its client/server imports.
 
-**Say:** Yes. An endpoint exports HTTP handlers that return a `Response`. A static `GET` can generate an RSS feed at build time. On demand, a handler can validate a query, check access and return JSON. Use `env.schema` to validate configuration and keep secrets in `astro:env/server`.
+**Say:** Yes. An endpoint exports HTTP handlers that return a `Response`. On demand, a handler can check access and return JSON. Middleware can attach shared request data, actions can validate server calls, and an auth library or provider can establish sessions. `env.schema` validates configuration and restricts secret imports to `astro:env/server`.
 
 Static files can go to a CDN. An adapter packages on-demand code for the host. Astro maintains Node.js, Netlify, Vercel and Cloudflare adapters. Standalone Node and Netlify Functions can both use Node, but Netlify manages the function’s lifetime. Cloudflare Workers use `workerd`.
 
-**Footer:** [Endpoints][endpoints] · [environment schema][env] · [adapters][ondemand] · [Netlify][netlify] · [Node][node].
+**Footer:** [Endpoints][endpoints] · [middleware](https://docs.astro.build/en/guides/middleware/) · [authentication](https://docs.astro.build/en/guides/authentication/) · [environment schema][env] · [adapters][ondemand].
 
-### 11 · Built-ins, integrations and developer tools — 10:45–11:35
+### 11 · Built-ins, integrations and developer tools — 11:10–12:00
 
-**Show:** Three short labels: **Write · Extend · Inspect**. Reveal the matching tool for each task. Keep version-specific build numbers in the appendix.
+**Show:** Skim UI frameworks, adapters, other official integrations, deployment hosts, backend services, and image/video hosts. Point out a few AstroPress choices; end with the CLI check and content mappers. Keep version-specific build numbers in the appendix.
 
 **Say:** Astro includes file routes, TypeScript support, scoped styles, collections and optional view transitions. The integration directory lists official and community packages. Add a renderer for React, Vue or Svelte, MDX for components in prose, or a sitemap for public URLs.
 
@@ -220,9 +232,9 @@ In development, the Dev Toolbar’s Inspect view shows an island’s props and d
 
 **Footer:** [Integration directory][directory] · [Dev Toolbar](https://docs.astro.build/en/guides/dev-toolbar/) · [view transitions][transitions].
 
-### 12 · What counts as fast? — 11:35–12:50
+### 12 · What counts as fast? — 12:00–12:50
 
-**Show:** One comparison only: **share of measured mobile origins passing all three Core Web Vitals**. Chart values: **Astro 48.0% · Next.js 29.3% · Nuxt 24.9%**. Put the denominators below the labels; use the [data table](#b-mobile-core-web-vitals--main-comparison) below.
+**Show:** First, **share of measured mobile origins passing all three Core Web Vitals**. Chart values: **Astro 48.0% · Next.js 29.3% · Nuxt 24.9%**. Put the denominators below the labels; use the [data table](#b-mobile-core-web-vitals--main-comparison) below. Then advance to the [GitHub stars snapshot](#e-community-interest--github-stars) and spend one sentence on what it measures.
 
 **Say:** What does 48% mean? It’s the share of measured Astro origins that passed all three Core Web Vitals. These measure how soon the main content appears, how quickly the page responds to interactions, and whether the layout jumps. All three must be good at the 75th percentile.
 
@@ -232,7 +244,7 @@ A documentation page and a logged-in dashboard do different work. The study cann
 
 ### 13 · When should you choose Astro? — 12:50–14:15
 
-**Show:** Revisit the spectrum from slide 1. Take a vote on three briefs: **a standalone documentation site**, **a `/blog` inside a Next.js product**, **a collaborative editor**. Reveal the trade-offs after listeners choose.
+**Show:** Revisit the opening spectrum. Take a vote on three briefs: **a standalone documentation site**, **a `/blog` inside a Next.js product**, **a shared document editor**. Advance to the trade-offs after listeners choose.
 
 | Design choice | Astro | Next.js App Router |
 |---|---|---|
@@ -275,7 +287,7 @@ Use [AstraPress on Netlify][site] or a rehearsed local build. Prepare the tabs b
 
 ## Evidence for later charts
 
-Use **A** on slide 6 and **B** on slide 12. **C–E** are alternatives for follow-up questions. Keep build time, field performance, lab scores and repository popularity on separate slides. Include the source and date in each footer.
+Use **A** for the props comparison, **B** for Core Web Vitals and **E** for the GitHub stars slide in the main deck. **C–D** are in the Q&A appendix. Keep build time, field performance, lab scores and repository popularity on separate slides. Include the source and date.
 
 ### A. What the local build actually contains
 
@@ -352,7 +364,7 @@ The [video’s English auto-captions](https://youtu.be/U0svTvpGHMA) describe **3
 
 ## Backup questions and source notes
 
-Choose one if asked. These are outside the timed 15 minutes.
+Use the [Q&A appendix](pages/05-qa-and-backup.md) if asked. It follows the timed presentation; the longer source notes are below.
 
 ### What else can directives do?
 

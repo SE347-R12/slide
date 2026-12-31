@@ -1,0 +1,7 @@
+flowchart TB
+  markdown["Markdown"] --> loader["Loader"]
+  json["JSON"] --> loader
+  cms["CMS"] --> loader
+  loader --> schema["Zod schema"] --> entries["Typed entries"]
+  classDef selected fill:#e5edf0,stroke:#5d8392,stroke-width:2px
+  class schema,entries selected
