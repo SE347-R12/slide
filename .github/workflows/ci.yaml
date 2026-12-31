@@ -6,6 +6,7 @@ on:
     branches:
       - main
     paths:
+      - .github/workflows/ci.yaml
       - components/**
       - package.json
       - pages/**
@@ -22,8 +23,13 @@ on:
 env:
   PDF_FILENAME: 5_23521049-23520161-23520952-23521476.pdf
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 concurrency:
-  group: pages
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -34,7 +40,8 @@ jobs:
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
-          cache: true
+          node-version: 26
+          cache: false
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Install Playwright Browsers
@@ -44,8 +51,11 @@ jobs:
       - name: Export PDF
         run: pnpm export --output dist/${{ env.PDF_FILENAME }}
       - name: Setup Pages
-        uses: actions/configure-pages@v4
-      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/configure-pages@v6
+      - name: Upload Pages artifact
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
       - name: Upload PDF artifact
@@ -53,25 +63,23 @@ jobs:
         with:
           path: dist/${{ env.PDF_FILENAME }}
           name: pdf
+          if-no-files-found: error
 
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    if: ${{ !startsWith(github.ref, 'refs/tags/v') }}
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   release:
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+    if: ${{ startsWith(github.ref, 'refs/tags/v') }}
     needs: build
     permissions:
       contents: write
@@ -81,7 +89,7 @@ jobs:
           name: pdf
           path: dist
       - name: Upload PDF to Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: ${{ github.ref_name }}
